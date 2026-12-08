@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>stool group — подключение olx</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center;
+         font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background:#0e0e0e; color:#f2f2f2; }
+  .card { width:min(560px, 92vw); padding:40px 32px; border:1px solid #2a2a2a; }
+  h1 { font-weight:300; letter-spacing:.08em; text-transform:lowercase; margin:0 0 6px; font-size:22px; }
+  p { color:#a8a8a8; line-height:1.55; margin:0 0 22px; }
+  code { display:block; word-break:break-all; padding:14px; background:#1a1a1a; border:1px solid #333;
+         font-family: ui-monospace, Consolas, monospace; font-size:14px; color:#fff; }
+  button { margin-top:14px; width:100%; padding:14px; background:#f2f2f2; color:#0e0e0e; border:0;
+           font-size:15px; letter-spacing:.04em; cursor:pointer; }
+  .err { color:#eb2f33; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>stool group · olx</h1>
+  <div id="out"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const out = document.getElementById('out');
+  const code = q.get('code'), err = q.get('error');
+  if (code) {
+    out.innerHTML = '<p>OLX разрешил доступ. Скопируйте код и вставьте его в окно агента.</p><code id="c"></code><button id="b">скопировать код</button>';
+    document.getElementById('c').textContent = code;
+    document.getElementById('b').onclick = async () => {
+      await navigator.clipboard.writeText(code);
+      document.getElementById('b').textContent = 'скопировано ✓';
+    };
+  } else if (err) {
+    out.innerHTML = '<p class="err">OLX вернул ошибку:</p><code id="c"></code>';
+    document.getElementById('c').textContent = err + ' ' + (q.get('error_description') || '');
+  } else {
+    out.innerHTML = '<p>Служебная страница агента STOOL GROUP для подключения OLX.</p>';
+  }
+  // убрать код из адресной строки и истории
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
